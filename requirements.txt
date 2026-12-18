@@ -1,0 +1,11 @@
+torch>=2.1
+numpy
+einops
+soundfile
+librosa
+safetensors
+huggingface_hub
+tqdm
+pandas
+pyarrow
+pyyaml

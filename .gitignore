@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+# data, runs and weights stay out of git
+/data/
+/models/
+/experiments/
+/external/
+*.pth
+*.pt
+*.safetensors
+*.flac
+*.wav
+predictions*.csv

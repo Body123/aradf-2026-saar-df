@@ -1,0 +1,81 @@
+# SaAr-DF member `ad-mms300m-aasist` (paper: S13b, weight 1 in the ensemble).
+# The configuration this model was trained with; only file paths were made relative.
+# Train with DeepFense + training/deepfense_patches (see training/README.md):
+#   python <deepfense>/train.py --config training/configs/ad-mms300m-aasist.yaml
+exp_name: ad-mms300m-aasist
+output_dir: experiments/
+seed: 42
+data:
+  sampling_rate: 16000
+  label_map:
+    bonafide: 1
+    spoof: 0
+  train:
+    dataset_type: StandardDataset
+    dataset_names:
+    - ArADF
+    parquet_files:
+    - data/parquets/aradf_train.parquet
+    batch_size: 32
+    shuffle: true
+    base_transform:
+    - type: pad
+      max_len: 64600
+      random_pad: true
+      pad_type: repeat
+    augment_transform:
+    - type: rawboost
+      noise_ratio: 0.75
+      algo: 4
+  val:
+    dataset_type: StandardDataset
+    dataset_names:
+    - ArADF
+    parquet_files:
+    - data/parquets/aradf_val.parquet
+    batch_size: 32
+    base_transform:
+    - type: pad
+      max_len: 64600
+      random_pad: false
+      pad_type: repeat
+model:
+  type: StandardDetector
+  frontend:
+    type: antideepfake
+    args:
+      model_name: mms_300m
+      ckpt_path: nii-yamagishilab/mms-300m-anti-deepfake
+  backend:
+    type: AASIST
+    args:
+      input_dim: 1024
+      pool: mean
+  loss:
+  - type: CrossEntropy
+    embedding_dim: 160
+    n_classes: 2
+    class_weights:
+    - 0.3
+    - 0.7
+training:
+  trainer: StandardTrainer
+  epochs: 30
+  device: cuda
+  num_workers: 4
+  batch_log_interval: 100
+  monitor_metric: EER
+  monitor_mode: min
+  early_stopping_patience: 7
+  output_dir: experiments/
+  optimizer:
+    type: adam
+    lr: 1.0e-06
+    weight_decay: 0.0001
+  scheduler:
+    type: exponential
+    gamma: 0.9
+  metrics:
+    ACC: {}
+    F1_SCORE: {}
+    EER: {}

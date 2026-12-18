@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code or these models, please cite the paper below."
+title: "SaAr-DF: Arabic speech deepfake detection (ArA-DF 2026)"
+repository-code: "https://github.com/Body123/aradf-2026-saar-df"
+license: Apache-2.0
+authors:
+  - family-names: Sakr
+    given-names: Abdelrahman
+    affiliation: Alexandria University
+  - family-names: Elzahaby
+    given-names: Amr
+    affiliation: Ejada
+preferred-citation:
+  type: conference-paper
+  title: "SaAr-DF at ArA-DF 2026: When More Data Hurts --- Diversity-Driven Ensembling for Arabic Speech Deepfake Detection"
+  authors:
+    - family-names: Sakr
+      given-names: Abdelrahman
+    - family-names: Elzahaby
+      given-names: Amr
+  collection-title: "Proceedings of The Fourth Arabic Natural Language Processing Conference: Shared Tasks"
+  conference:
+    name: "The Fourth Arabic Natural Language Processing Conference (ArabicNLP 2026)"
+    city: "Budapest"
+    country: "HU"
+  publisher:
+    name: "Association for Computational Linguistics"
+  month: 10
+  year: 2026
+  doi: "10.18653/2026.arabicnlp-sharedtasks.193"
+  isbn: "979-8-89176-497-2"
+  start: 1501
+  end: 1506
+  url: "https://aclanthology.org/2026.arabicnlp-sharedtasks.193/"
